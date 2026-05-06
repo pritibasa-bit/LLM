@@ -1,0 +1,132 @@
+Recurrent Neural Networks (RNNs) are a class of neural networks designed to process sequential data by retaining information from previous steps.
+They are especially effective for tasks where context and order matter.
+
+Designed for sequential and temporal data
+Maintains memory of past inputs
+Widely used in NLP, forecasting and speech tasks.
+
+Lets understand RNN with a example:
+
+Imagine reading a sentence and you try to predict the next word, you don’t rely only on the current word but also remember the words that came before.
+RNNs work similarly by “remembering” past information i.e it considers all the earlier words to choose the most likely next word.
+This memory of previous steps helps the network understand context and make better predictions.
+
+Key components -
+1. Recurrent Node- it is called recurring unit. it maintains a hidden state and holds information fom previous input in a sequence.
+This unit remembers information from previous unit.
+
+                         output(y)
+                           ^
+state (contains zeros) >> RN
+                           ^
+                         Input (x)
+2. RNN unfolding
+
+RNN unfolding or unrolling is the process of expanding the recurrent structure over time steps. During unfolding each step of 
+the sequence is represented as a separate layer in a series illustrating how information flows across each time step.
+This unrolling enables backpropagation through time (BPTT) a learning process where errors are propagated across time steps to
+adjust the network’s weights enhancing the RNN’s ability to learn dependencies within sequential data.
+
+                         output(Y1)                               Yn
+                           ^                                       ^
+               Unfold   >> RN...................................... RN
+                           ^                                       ^
+                         Input (X1)                                Xn
+
+
+calculation:
+1. Hidden State-
+h_t = \sigma(U \cdot X_t + W \cdot h_{t-1} + B) 
+Here:
+h represents the current hidden state.
+U and W are weight matrices.
+B is the bias.
+
+2. Output Calculation:
+Y = O(V \cdot h + C) 
+The output Y is calculated by applying O an activation function to the weighted hidden state where V and C represent weights and bias.
+
+3. Overall Function:
+Y = f(X, h, W, U, V, B, C) 
+This function defines the entire RNN operation where the state matrix S holds each element s_i representing the network's state at each time step i.
+
+I am not good at undertanding calculations but I understood overall function of this model
+
+
+TYpes of RNN`s-
+1. one to one- single input - RNN - Single output
+2. one to many- single input - RNN- Multipl outputs
+3. Many to one- many imput - RNNN - Single output
+4. many to many - many input - RNN- many output
+
+
+Problems/ shortcomings-
+1. slow computaion for long sequences as it uses loop has to run over and over
+2. vanishing or ecxploding gradients- the calculation can cause too big or too small of the output it might be limited by Computer predetermined digits
+3, Difficulaty accessing Information from long time ago as it looks for the previous step to calculate current output.
+
+
+ variants of RNNs-
+1. Vanilla RNN- it is the simple
+st form of RNN, consists single layer where weights are shared across time steps. It is used for short term dependencies 
+limited by vanishining gradient hampers long sequence learning.
+
+2, Bidirectional-
+These RNNs process inputs in both forward and backward direction, capturing both past and future context for each time step. 
+eg: named entity recognition and question answering.
+
+3. Long short term memory networks (LSTMs)
+introduce a memory mechanism to overcome the vanishing gradient problem. 
+Each LSTM cell has three gates:
+Input Gate: Controls how much new information should be added to the cell state.
+Forget Gate: Decides what past information should be discarded.
+Output Gate: Regulates what information should be output at the current step. This selective memory enables LSTMs to handle long-term dependencies,
+making them ideal for tasks where earlier context is critical.
+
+Input gate >> forget gate >> output gate
+
+4.Gated Recurrent Units
+simplify LSTMs by combining the input and forget gates into a single update gate and streamlining the output mechanism. This design is computationally efficient, 
+often performing similarly to LSTMs and is useful in tasks where simplicity and faster training are beneficial.
+
+combines (Input and Forget Gate into single unit) >> Output gate
+
+
+Difference Between RNN and Feedforward Neural Networks
+
+Feedforward Neural Networks (FNNs)
+Process data in a single direction, from input to output
+Do not store information from previous inputs
+Suitable for tasks with independent data, such as image classification
+Perform poorly on sequential data due to the absence of memory
+
+Recurrent Neural Networks (RNNs)
+Include feedback loops that pass information from previous steps
+Maintain memory of past inputs through hidden states
+Designed for sequential and time-dependent data
+Effective for tasks where context matters, such as text and time-series analysis
+
+Advantages
+* Sequential Memory: RNNs retain information from previous inputs making them ideal for time-series predictions where past data is crucial.
+
+* Enhanced Pixel Neighborhoods: RNNs can be combined with convolutional layers to capture extended pixel neighborhoods improving performance 
+in image and video data processing.
+
+Limitations
+While RNNs excel at handling sequential data they face two main training challenges i.e vanishing gradient and exploding gradient problem:
+1. Vanishing Gradient: During backpropagation gradients diminish as they pass through each time step leading to minimal weight updates. 
+This limits the RNN’s ability to learn long-term dependencies which is crucial for tasks like language translation.
+2. Exploding Gradient: Sometimes gradients grow uncontrollably causing excessively large weight updates that de-stabilize training.
+These challenges can hinder the performance of standard RNNs on complex, long-sequence tasks.
+
+Applications
+RNNs are used in various applications where data is sequential or time-based:
+1. Time-Series Prediction: RNNs excel in forecasting tasks, such as stock market predictions and weather forecasting.
+2. Natural Language Processing (NLP): RNNs are fundamental in NLP tasks like language modeling, sentiment analysis and machine translation.
+3. Speech Recognition: RNNs capture temporal patterns in speech data, aiding in speech-to-text and other audio-related applications.
+4. Image and Video Processing: When combined with convolutional layers, RNNs help analyze video sequences, facial expressions and gesture recognition.
+
+
+
+
+
