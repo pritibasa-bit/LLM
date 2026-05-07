@@ -1,1 +1,84 @@
 http://poloclub.github.io/transformer-explainer/
+Introduction
+Transformer model is a type of neural network architecture designed to handle sequential data primarily for 
+tasks such as language translation, text generation and many more. Unlike traditional recurrent neural networks (RNNs) 
+or convolutional neural networks (CNNs), Transformers uses attention mechanism to capture relationships between all words
+in a sentence regardless of their distance from each other.
+Types if Attention Mech in transformers
+1. scaled dot Product attention
+2. Multi head attension
+3. Self Attention
+4. Encoder decoder attention
+5. casual or masked self attention
+
+
+ Significance-
+1. Parallel processing - process all words sequentially>> reducing training time
+2.Long range dependencies- can capture relationship between distant words unlike other models who dont remember distant
+words
+3. scalability- can handles lrge datasets and complex task
+
+
+core concepts
+1. Self Attention Mech
+The self attention mechanism allows transformers to determine which words in a sentence are most relevant to each other. 
+This is done using a scaled dot-product attention approach
+
+Each word in a sequence is mapped to three vectors:
+Query (Q)
+Key (K)
+Value (V
+look up formula
+
+2,Multi head attention- Instead of one attention mechanism, transformers use multiple attention heads
+running in parallel. Each head captures different relationships or patterns in the data, enriching the model’s understanding.
+
+3. Positional Encoding-
+ positional encoding plays an important role. To help the model to understand the order of words in a sequence these are 
+added to the word embeddings and they assign each token a unique representation based on its position in the sequence.
+uses Sinusoidal Positional Encoding Formula.
+Sin function= Even indexed tokens
+cos function = odd tokens
+These formulas use sine and cosine functions to create wave-like patterns that changes across the sequence positions. 
+Using sine for even indices and cosine for odd indices helps in getting a combination of features that can effectively
+represent positional information across different sequence lengths.
+applications: Speech recognition, text generation - chat gpt, stock prices prediction
+Limitations- 
+1. fixed length - original version fixed at 512 tokens, now using relative positinal encoding to address this issue
+2. inability to handle absolute position shifts dynamically- 
+
+
+4. Position wise feed fwd networks
+he Feed-Forward Networks consist of two linear transformations with a ReLU activation. It is applied independently 
+to each position in the sequence.This transformation helps refine the encoded representation at each position.
+ReLU- helps with converting negative value to 0, helps models learn complex paterns while reducing issues 
+like vanishing gradient.
+
+5. Embeddings-
+Transformers cannot work with raw words as they need numbers. So, each input token (word or subword) is converted into 
+a vector, called an embedding.
+
+Both encoder input tokens and decoder input tokens are converted into embeddings.
+These embeddings are trainable, meaning the model learns the best numeric representation for each token.
+The same weight matrix is shared for Encoder embeddings, Decoder embeddings and the final linear layer before softmax
+The embeddings are scaled by model to keep values stable before adding positional encoding.
+
+6. Encoder- decoder Architecture- 
+The encoder processes the input sequence into a vector
+decoder converts this vector back into a sequence
+
+7. Softmax Layer for Output Prediction
+After the decoder processes the sequence, it must predict the next token.
+
+The decoder output is passed through a linear layer (whose weights are shared with embeddings).
+Then the softmax function converts these scores into probabilities.
+The token with the highest probability becomes the predicted next word
+
+Limitations
+Require high computational power, making them expensive to train
+Consume large memory, especially for long sequences
+Need large datasets to perform well
+Have input length limits, making very long text handling difficult
+Can behave like a black box, reducing interpretability
+Risk of overfitting if not properly regularized
+
