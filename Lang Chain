@@ -67,3 +67,228 @@ Benefits-
 enhanced decision making 
 increased flexibility
 multiagent workflows
+
+Lang Ecosystem
+Core ComponentsLangChain (Framework): The foundational, open-source library that offers modular, flexible abstractions
+for composing LLM-based applications, including components for prompt management, document loading, and model orchestration.
+LangGraph: A library built on top of LangChain for creating stateful, multi-actor agents with support for cycles, which are 
+crucial for complex, iterative tasks. It is the recommended approach for building non-trivial agents.
+LangSmith: A developerplatform for debugging, testing, evaluating, and monitoring LLM applications. It provides 
+visibility into the chain of execution, allowing developers to identify issues and optimize performance.
+LangServe: A tool to deploy LangChain runnables and chains as REST APIs, simplifying the process of moving from prototype 
+to production.
+LangChain Templates: A set of reference architectures and ready-made blueprints for common, high-value LLM use cases 
+ like Retrieval-Augmented Generation (RAG) and chatbots.
+
+RAG-
+an AI framework that improves Large Language Model (LLM) accuracy by retrieving data from external, 
+authoritative knowledge bases before generating a response.
+ is a technique for enhancing the accuracy and reliability of generative AI models with information fetched from 
+specific and relevant data sources.
+
+
+Top 10 Types of RAG
+1.ArchitecturesNaive RAG: The foundational, "Vanilla" approach. It involves a simple retriever to fetch 
+documents, which are directly passed to the language model for generation.
+2.Advanced RAG: Improves on Naive RAG by adding techniques like preprocessing (query rewriting), post-processing (re-ranking),
+and chunk optimization.
+3.Modular RAG: Highly flexible, combining various modules like search engines, specialized retrievers, and generators to 
+improve adaptability.
+4.GraphRAG: Utilizes knowledge graphs to understand relationships and structure within data, improving reasoning over 
+complex, interconnected datasets.
+5.Agentic RAG: Employs AI agents to autonomously decide if retrieval is necessary, how to plan the search, and how to 
+iterate.
+6.Self-RAG (Reflective): Enables the LLM to reflect on its own retrieved content and generated answer, evaluating quality 
+before finalizing the response.
+7.Hybrid RAG: Combines multiple retrieval techniques—such as dense vector search and sparse keyword search—to improve 
+retrieval accuracy.
+8.Conversational RAG: Uses memory-aware components, allowing the system to maintain context across multi-turn conversations.
+9.Multi-Modal RAG: Extends capabilities beyond text to process, embed, and retrieve information from images, audio, or video.
+10.Corrective RAG (CRAG): Acts as a safety net by detecting low-quality retrieval and automatically correcting it with
+search engines or external APIs.
+
+Components of RAG-
+a.External Knowledge Source: Stores domain specific or general information like documents, APIs or databases.
+b.Text Chunking and Preprocessing: Breaks large text into smaller, manageable chunks and cleans it for consistency.
+c.Embedding Model: Converts text into numerical vectors that capture semantic meaning.
+d.Vector Database: Stores embeddings and enables similarity search for fast information retrieval.
+e.Query Encoder: Transforms the user’s query into a vector for comparison with stored embeddings.
+f.Retriever: Finds and returns the most relevant chunks from the database based on query similarity.
+g.Prompt Augmentation Layer: Combines retrieved chunks with the user’s query to provide context to the LLM.
+h.LLM (Generator): Generates a grounded response using both the query and retrieved knowledge.
+i.Updater (Optional): Regularly refreshes and re-embeds data to keep the knowledge base up to date.
+
+diagram- https://www.geeksforgeeks.org/nlp/what-is-retrieval-augmented-generation-rag/
+Mechanism-
+1.Creating External Data: External data from APIs, databases or documents is chunked, converted into
+embeddings and stored in a vector database to build a knowledge library.
+2.Retrieving Relevant Information: User queries are converted into vectors and matched against stored embeddings 
+to fetch the most relevant data ensuring accurate responses.
+3.Augmenting the LLM Prompt: Retrieved content is added to the user’s query giving the LLM extra context to work with.
+4.Answer Generation: LLM uses both the query and retrieved data to generate a factually accurate, context aware response.
+5.Keeping Data Updated: External data and embeddings are refreshed regularly in real time or scheduled so the system always 
+retrieves latest information.
+Pros
+- Gives model sources they can cite eg- footnotes for the articles
+-Reduces possibility of plausible answers (decreases hallucination)
+- Easy to  implement 
+- Its faster and less expensive than training a model
+- Lets users to swap new sources easily
+cons:
+1.Complexity: Combining retrieval and generation adds complexity to the model requires careful tuning and optimization 
+to ensure both components work seamlessly together.
+2.Latency: The retrieval step can introduce latency making it challenging to deploy RAG models in real time applications.
+3.Quality of Retrieval: The overall performance heavily depends on the quality of the retrieved documents. Poor retrieval 
+can lead to suboptimal generation, undermining the model’s effectiveness.
+4.Bias and Fairness: It can inherit biases present in the training data or retrieved documents, necessitating ongoing 
+efforts to ensure fairness and mitigate biases
+
+Data Ingestion
+Data ingestion is the process of collecting, extracting, and transporting data from various sources 
+(such as IoT devices, databases, and APIs) into a centralized system like a data lake or warehouse for storage and analysis.
+It acts as the foundational first step in a data pipeline, supporting batch, real-time, or hybrid (lambda) approaches to 
+prepare data for downstream analytics.
+Key Aspects of Data Ingestion
+Types of Ingestion:
+1.Batch Processing: Data is collected and moved in large, scheduled chunks.
+2.Real-Time Streaming: Data is ingested continuously as it is generated, ideal for immediate analytics.
+Key Considerations: 
+Ingestion tools must handle diverse data formats, high volumes, and velocity, often involving validation and 
+error management.
+Ingestion vs. ETL: Unlike ETL (Extract, Transform, Load), which transforms data before loading, ingestion frequently moves
+raw, untransformed data into a landing zone, following an ELT (Extract, Load, Transform) approach.
+
+Chunking- 
+reference- https://community.databricks.com/t5/technical-blog/the-ultimate-guide-to-chunking-strategies-for-rag-applications/ba-p/113089
+The main goal of chunking is to segment complex data into more digestible pieces. This improves retrieval accuracy and 
+reduces computational overhead.
+Chunking Strategies-
+1, Fixed size chunking- Segmenting text into eually sized pieces( using characters, token or words), overlap is used to 
+ maintain continuity
+2.Semantic Chunking-  splits text at logical boundaries( eg sentences, paragraphs or sections). often consecutive segments
+that are highly similar may be merged, providing coherent text blocks.
+3.Recursive chunking-Recursive chunking relies on a hierarchy of separators. The algorithm attempts to split on high-level 
+separators first, then moves to increasingly finer separators if chunks remain too large.
+4.Adaptive chunking-Adaptive chunking changes chunk sizes based on text complexity. Simpler sections become larger 
+chunks, denser or more intricate sections become smaller chunks.
+5. Context- Enriched Chunking- Context-enriched methods attach additional metadata or summaries to each chunk. 
+By doing so, retrieval models have more background for each chunk, leading to improved understanding during generation.
+6. AI- driven dynamic chunking-AI-based chunking leverages an LLM to detect natural breakpoints in the text,
+ensuring each chunk encapsulates complete ideas. The approach adjusts chunk size on the fly based on conceptual density.
+
+Factors to Consider When Choosing a Chunking Strategy
+
+1.Document Structure & Type
+Structured text (reports, articles): Semantic/recursive chunking.
+Code or highly technical docs: Recursive, language-specific chunking.
+Mixed or unstructured content: AI-driven or context-enriched chunking.
+2. Query Complexity
+Straightforward, fact-based queries: Smaller, more direct chunks.
+Multifaceted, analytical queries: Larger, context-preserving chunks.
+Queries spanning multiple concepts: Strategies that keep related data together.
+3. Model Constraints
+Pay attention to context window sizes of both LLMs and embedding models.
+Keep an eye on token usage to avoid excessive costs.
+4. Performance Requirements
+Latency-sensitive use cases: Lighter, simpler chunking for fast retrieval.
+Accuracy-critical domains: More advanced or context-enriched chunking.
+Resource-limited settings: Favor straightforward methods like fixed-size or basic semantic splits.
+
+How to Evaluate Chunking Approaches Quantitative Metrics-
+Context Precision: How precisely do the chunks contain relevant info without adding unnecessary data?
+Context Recall: How fully do the chunks capture all critical info for a query?
+Processing Efficiency: How quickly can chunks be generated and retrieved?
+Resource Utilization: CPU, memory, and storage overhead.
+
+
+Vector Embedding 
+Reference-https://www.meilisearch.com/blog/what-are-vector-embeddings
+Vector embeddings are numerical representations of text, images, audio, and other data types. They work by mapping complex, 
+high-dimensional data into a lower-dimensional space using Machine Learning (ML) models. This enables computers to 
+interpret unstructured data, identify patterns, and power tasks like semantic search.
+
+Mechanism-
+The process starts by training an embedding model on datasets to identify patterns in the data
+During training, the model adjusts the vector representations through continuous optimization, 
+typically via gradient descent, to minimize a loss function. This ensures that semantically similar items 
+are mapped closer together in the vector graph.
+This multidimensional semantic space provides a structured way to measure relationships, using models such 
+as K-Nearest Neighbors (KNNs) and metrics like cosine similarity to rank results.
+
+Types-
+User EMbeddings
+product Embeddings
+Image Embeddings
+Word Embeddings
+Sentence Embeddings
+
+Applications
+Vector embeddings have become the core elements to power modern artificial intelligence systems,
+enabling machines to process unstructured data with human-like understanding.
+1. search engines
+2.Recommendation systems
+3.Natural Language Processing
+4. Fraud and anamoly detection
+5.Image and video analysis
+
+Vector database -
+Reference- https://www.datacamp.com/blog/the-top-5-vector-databases
+a specialized database designed to store, index, and query high-dimensional vector embeddings—numerical
+representations of unstructured data like text, images, and audioDocument Embeddings
+core functions-
+1. Vector Storage
+2, Vector Indexing
+3. Vector search
+
+Types
+1, chroma-
+2.Pinecone
+3.Weaviate
+4.faiss
+5.Qdrant
+6.Milvus
+7. Pgvector
+
+Retrival Pipeline
+reference- https://docs.vectorize.io/welcome/core-concepts/rag-pipelines/
+ is an AI framework that improves LLM accuracy by retrieving data from external, trusted knowledge sources before 
+generating a response.
+
+Key Components & Steps
+Data Ingestion/Preparation: Documents (PDFs, websites, databases) are broken into small chunks.
+Vectorization & Indexing: These chunks are converted into numerical representations (embeddings) and stored in a vector 
+database.
+Retrieval: When a user asks a question, the system converts the query into a vector and searches the database for the 
+most relevant information.
+Generation (Augmentation): The retrieved data is combined with the user's prompt (prompt augmentation) and sent to the
+LLM to generate the final, grounded answer.
+
+user query-
+reference- https://slack.com/blog/productivity/how-search-queries-shape-better-content-and-smarter-search
+
+metadata-
+Referene- https://guides.lib.utexas.edu/metadata-basics/key-concepts
+Metadata is defined as "data about data"—structured information that describes, explains, or locates an
+information resource to make it easier to retrieve, use, or manage. It provides crucial context, 
+such as author, creation date, and file size, and is used in data management, digital photography (EXIF data), 
+and SEO A search query is phrase or series of words that people type into a search engine to find information online
+
+types of metadata: descriptive, administrative, and structural.
+Descriptive metadata enables discovery, identification, and selection of resources. 
+It can include elements such as title, author, and subjects.
+Administrative metadata facilities the management of resources. It can include elements such as technical, preservation, 
+rights, and use.
+Structural metadata, generally used in machine processing, describes relationships among various parts of a resource, 
+such as chapters in a book.
+
+Metadata Standards.
+1. STructure
+2. Content
+3.Value
+4.Format
+
+Context passing --- Need help Understanding 
+
+Query Decomposition
+an advanced Retrieval-Augmented Generation (RAG) technique that breaks complex,
+multi-faceted user questions into smaller, independent sub-queries
